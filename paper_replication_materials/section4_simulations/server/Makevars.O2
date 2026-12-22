@@ -1,0 +1,9 @@
+# Plain -g -O2 for every compiled language, without the hardening flags Debian/Ubuntu's R adds.
+# Used (through R_MAKEVARS_USER) for the packages of the losses study (server/install_packages_O2.sh);
+# papillon is installed with them too.
+CFLAGS = -g -O2
+CXXFLAGS = -g -O2
+CXX11FLAGS = -g -O2
+CXX14FLAGS = -g -O2
+CXX17FLAGS = -g -O2
+CXX20FLAGS = -g -O2

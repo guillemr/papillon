@@ -1,0 +1,12 @@
+bibentry(
+  bibtype = "Article",
+  header  = "To cite papillon in publications use:",
+  title   = "Papillon: pruning dynamic programming for univariate changepoint detection by comparing means",
+  author  = c(person("Gaetano", "Romano"),
+              person("Arnaud", "Liehrmann"),
+              person("Paul", "Fearnhead"),
+              person("Guillem", "Rigaill")),
+  journal = "arXiv preprint arXiv:2612.34762",
+  year    = "2026",
+  doi     = "10.48550/arXiv.2612.34762"
+)

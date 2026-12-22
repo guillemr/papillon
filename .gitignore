@@ -1,0 +1,46 @@
+# editor / OS
+.vscode/
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+
+# compiled code
+*.o
+*.so
+*.dll
+*.dylib
+build/
+__pycache__/
+*.pyc
+
+# R package build and check output
+/papillon_*.tar.gz
+papillon_R_package/*.tar.gz
+*.Rcheck/
+
+# Python package build output
+.venv/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# paper_replication_materials: local R library, logs
+paper_replication_materials/Rlib/
+paper_replication_materials/**/logs/
+Rplots.pdf
+
+# inputs downloaded on first use (the calcium data must not be redistributed: CRCNS terms)
+paper_replication_materials/section6_2_calcium/data/
+# plots 100 s of the recording as vector graphics; written by compare_calcium_jewell.R
+paper_replication_materials/section6_2_calcium/fig/calcium_train_test.pdf
+paper_replication_materials/section6_3_kepler/data/Lightcurves.RData
+paper_replication_materials/section6_1_chipseq/data/*.RData
+paper_replication_materials/section6_1_chipseq/data/RData.count.signal.txt
+paper_replication_materials/section6_1_chipseq/data/*.part
+
+# outputs of the ChIP-seq campaign (one rds per job) and run checkpoints
+paper_replication_materials/section6_1_chipseq/results/
+paper_replication_materials/section6_1_chipseq/Rlib/
+*_partial.rds
+paper_replication_materials/section6_3_kepler/results/scan_*_chunk*of*.rds

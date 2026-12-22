@@ -1,0 +1,8 @@
+.Rhistory
+inst/doc
+*~
+.Rproj.user
+*.o
+*.dll
+*.so
+library

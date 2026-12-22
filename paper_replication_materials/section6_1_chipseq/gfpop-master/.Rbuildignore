@@ -1,0 +1,10 @@
+build.sh
+^.*\.Rproj$
+^\.Rproj\.user$
+.travis.yml
+figure
+gfpop_1.1.1.pdf
+tex
+README.tex.md
+gfpop_manuel.pdf
+simulations

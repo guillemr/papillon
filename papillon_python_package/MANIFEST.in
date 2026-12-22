@@ -1,0 +1,4 @@
+include README.md sync_c_sources.sh
+recursive-include csrc *.c *.h
+include src/papillon_cpt/_core.c
+recursive-include tests *.py

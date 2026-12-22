@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "papillon-cpt"
+version = "0.1.0"
+description = "Pruned dynamic programming for changepoint detection by comparing means"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Gaetano Romano", email = "g.romano@lancaster.ac.uk"},
+    {name = "Arnaud Liehrmann"},
+    {name = "Paul Fearnhead", email = "p.fearnhead@lancaster.ac.uk"},
+    {name = "Guillem Rigaill", email = "guillem.rigaill@inrae.fr"},
+]
+keywords = ["changepoint", "segmentation", "dynamic programming", "anomaly detection", "time series"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.19"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/guillemr/papillon"
+Issues = "https://github.com/guillemr/papillon/issues"
+Paper = "https://arxiv.org/abs/2612.34762"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["papillon_cpt"]
+
+[tool.setuptools.package-data]
+papillon_cpt = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
