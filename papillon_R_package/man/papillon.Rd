@@ -24,10 +24,10 @@ papillon(
 
 \item{penalty}{Penalty \eqn{\beta} per change, a positive number.}
 
-\item{loss}{Loss function: `"gauss"` (default), `"poisson"`, `"bernoulli"`, `"gamma"` or `"negbin"`
+\item{loss}{Loss function: \code{"gauss"} (default), \code{"poisson"}, \code{"bernoulli"}, \code{"gamma"} or \code{"negbin"}
 (see Losses).}
 
-\item{method}{Pruning: `"papillon"` (default), `"pelt"` or `"op"` (no pruning).}
+\item{method}{Pruning: \code{"papillon"} (default), \code{"pelt"} or \code{"op"} (no pruning).}
 
 \item{min_seg_len}{Minimum number of observations in a segment (default 1, no constraint).}
 
@@ -37,45 +37,45 @@ papillon(
 \item{shape}{Shape of the gamma loss (default 1: the exponential distribution).}
 
 \item{dispersion}{Dispersion (size) \eqn{\phi} of the negative binomial loss. By default it is estimated
-as in the packages gfpop and dust: `y` is cut into windows of 100 observations (an incomplete last
+as in the packages gfpop and dust: \code{y} is cut into windows of 100 observations (an incomplete last
 window is dropped), and \eqn{\phi} is the average over the windows of \eqn{m^2 / (v - m)}, with \eqn{m}
 and \eqn{v} the mean and variance of the window. A window that is not over-dispersed (\eqn{v \le m})
 makes a negative or infinite contribution: when the estimate is not a positive number, an error asks
-for `dispersion`. The value used is returned as `dispersion`.}
+for \code{dispersion}. The value used is returned as \code{dispersion}.}
 
 \item{weights}{Optional positive weights, one per observation.}
 
-\item{keep_candidates}{If `TRUE`, also return the number of candidate changepoints evaluated at each step
-(default `FALSE`). Available for `method = "papillon"` without `min_seg_len` or `decay`. The default
+\item{keep_candidates}{If \code{TRUE}, also return the number of candidate changepoints evaluated at each step
+(default \code{FALSE}). Available for \code{method = "papillon"} without \code{min_seg_len} or \code{decay}. The default
 runs the same algorithm without the counting.}
 
 \item{prior_mean}{Prior mean \eqn{\mu_0} of the segment parameters, in the support of the loss. Needed
-when `prior_weight > 0` (see Prior).}
+when \code{prior_weight > 0} (see Prior).}
 
 \item{prior_weight}{Weight \eqn{n_0 \ge 0} of the prior, a number of pseudo-observations (in the unit of
-`weights`). The default, 0, is no prior.}
+\code{weights}). The default, 0, is no prior.}
 }
 \value{
-An object of class `"papillon"`, a list with
+An object of class \code{"papillon"}, a list with
 \describe{
-  \item{`changepoints`}{the changepoints \eqn{\tau_1 < \dots < \tau_K}: segment \eqn{k} is
-    `y[(tau[k-1] + 1):tau[k]]`, i.e. each changepoint is the last observation of a segment (and the
-    number of observations before the change).}
-  \item{`means`}{the estimated parameter \eqn{\mu_k} of each of the \eqn{K + 1} segments (with `decay`:
-    its value at the start of the segment; with a prior: the shrunk estimate).}
-  \item{`cost`}{the minimum \eqn{F(n)} of the penalised cost (with a prior, including the prior terms).}
-  \item{`n_candidates`}{the number of candidate changepoints still stored at the end, a measure of
-    pruning (`"op"` keeps all \eqn{n + 1}).}
-  \item{`candidates`}{with `keep_candidates = TRUE`, an integer vector of length \eqn{n}: element
-    \eqn{t} is the number of candidate changepoints whose cost is evaluated to compute \eqn{F(t)}, i.e.
-    the size of the search space after pruning; `NULL` otherwise.}
+\item{\code{changepoints}}{the changepoints \eqn{\tau_1 < \dots < \tau_K}: segment \eqn{k} is
+\code{y[(tau[k-1] + 1):tau[k]]}, i.e. each changepoint is the last observation of a segment (and the
+number of observations before the change).}
+\item{\code{means}}{the estimated parameter \eqn{\mu_k} of each of the \eqn{K + 1} segments (with \code{decay}:
+its value at the start of the segment; with a prior: the shrunk estimate).}
+\item{\code{cost}}{the minimum \eqn{F(n)} of the penalised cost (with a prior, including the prior terms).}
+\item{\code{n_candidates}}{the number of candidate changepoints still stored at the end, a measure of
+pruning (\code{"op"} keeps all \eqn{n + 1}).}
+\item{\code{candidates}}{with \code{keep_candidates = TRUE}, an integer vector of length \eqn{n}: element
+\eqn{t} is the number of candidate changepoints whose cost is evaluated to compute \eqn{F(t)}, i.e.
+the size of the search space after pruning; \code{NULL} otherwise.}
 }
-and the arguments `n`, `penalty`, `loss`, `method`, `min_seg_len`, `decay`, `prior_mean` (`NULL` without
-a prior), `prior_weight` and `dispersion` (with the negative binomial loss, the dispersion used, given or
-estimated; `NULL` with the other losses).
+and the arguments \code{n}, \code{penalty}, \code{loss}, \code{method}, \code{min_seg_len}, \code{decay}, \code{prior_mean} (\code{NULL} without
+a prior), \code{prior_weight} and \code{dispersion} (with the negative binomial loss, the dispersion used, given or
+estimated; \code{NULL} with the other losses).
 }
 \description{
-Finds the segmentation of `y` that minimises the penalised cost
+Finds the segmentation of \code{y} that minimises the penalised cost
 \deqn{F(n) = \sum_{k=1}^{K+1} \sum_{t=\tau_{k-1}+1}^{\tau_k} w_t\,\gamma(y_t, \mu_k) + \beta K}{F(n) = sum over segments of the segment cost + penalty * K}
 over the number of changes \eqn{K}, the changepoints \eqn{0 < \tau_1 < \dots < \tau_K < n} and the
 segment parameters \eqn{\mu_k}. The minimisation is exact: dynamic programming (optimal partitioning),
@@ -88,41 +88,43 @@ around it show it cannot start the last segment of an optimal segmentation. PELT
 The loss \eqn{\gamma(y, \mu)} of an observation \eqn{y} in a segment with parameter \eqn{\mu} (the
 negative log-likelihood, up to terms that depend on \eqn{y} only):
 \tabular{lll}{
-  `loss` \tab model, parameter \eqn{\mu} \tab \eqn{\gamma(y, \mu)} \cr
-  `"gauss"` \tab change in mean, unit variance \tab \eqn{(y - \mu)^2} \cr
-  `"poisson"` \tab change in rate, \eqn{y \ge 0} \tab \eqn{\mu - y \log \mu} \cr
-  `"bernoulli"` \tab change in probability, \eqn{0 \le y \le 1} \tab \eqn{-y \log \mu - (1 - y) \log(1 - \mu)} \cr
-  `"gamma"` \tab change in mean (scale) with known `shape` \eqn{k}, \eqn{y > 0} \tab \eqn{k (y / \mu + \log \mu)} \cr
-  `"negbin"` \tab change in mean with known `dispersion` \eqn{\phi}, \eqn{y \ge 0} \tab \eqn{(y + \phi) \log(\mu + \phi) - y \log \mu - \phi \log \phi}
+\code{loss} \tab model, parameter \eqn{\mu} \tab \eqn{\gamma(y, \mu)} \cr
+\code{"gauss"} \tab change in mean, unit variance \tab \eqn{(y - \mu)^2} \cr
+\code{"poisson"} \tab change in rate, \eqn{y \ge 0} \tab \eqn{\mu - y \log \mu} \cr
+\code{"bernoulli"} \tab change in probability, \eqn{0 \le y \le 1} \tab \eqn{-y \log \mu - (1 - y) \log(1 - \mu)} \cr
+\code{"gamma"} \tab change in mean (scale) with known \code{shape} \eqn{k}, \eqn{y > 0} \tab \eqn{k (y / \mu + \log \mu)} \cr
+\code{"negbin"} \tab change in mean with known \code{dispersion} \eqn{\phi}, \eqn{y \ge 0} \tab \eqn{(y + \phi) \log(\mu + \phi) - y \log \mu - \phi \log \phi}
 }
-The Gaussian loss assumes unit noise variance: divide `y` by an estimate of the noise standard
-deviation first, for example `mad(diff(y)) / sqrt(2)`. A common choice of penalty is
-`2 * log(length(y))` for the Gaussian loss and `log(length(y))` for the others (BIC).
+The Gaussian loss assumes unit noise variance: divide \code{y} by an estimate of the noise standard
+deviation first, for example \code{mad(diff(y)) / sqrt(2)}. A common choice of penalty is
+\code{2 * log(length(y))} for the Gaussian loss and \code{log(length(y))} for the others (BIC).
 }
 
 \section{Extensions}{
 
-* `min_seg_len`: every segment has at least `min_seg_len` observations.
-* `decay`: Gaussian loss with a mean that decays geometrically within each segment,
-  \eqn{\mu_t = \rho\, \mu_{t-1}} with \eqn{\rho} = `decay`, as in \eqn{\ell_0} spike inference on calcium
-  imaging data (Jewell et al., 2020). Not available with `min_seg_len > 1`.
-* `weights`: observation \eqn{t} counts \eqn{w_t} times, for example run-length encoded data.
-* `prior_mean`, `prior_weight`: a prior on the segment parameters (see Prior).
-* [aglais()]: collective and point anomalies against a known baseline (the CAPA model).
+\itemize{
+\item \code{min_seg_len}: every segment has at least \code{min_seg_len} observations.
+\item \code{decay}: Gaussian loss with a mean that decays geometrically within each segment,
+\eqn{\mu_t = \rho\, \mu_{t-1}} with \eqn{\rho} = \code{decay}, as in \eqn{\ell_0} spike inference on calcium
+imaging data (Jewell et al., 2020). Not available with \code{min_seg_len > 1}.
+\item \code{weights}: observation \eqn{t} counts \eqn{w_t} times, for example run-length encoded data.
+\item \code{prior_mean}, \code{prior_weight}: a prior on the segment parameters (see Prior).
+\item \code{\link[=aglais]{aglais()}}: collective and point anomalies against a known baseline (the CAPA model).
+}
 }
 
 \section{Prior}{
 
-With `prior_weight` \eqn{= n_0 > 0}, every segment receives \eqn{n_0} pseudo-observations equal to
-`prior_mean` \eqn{= \mu_0}, a conjugate prior that shrinks each segment estimate towards \eqn{\mu_0}: the
+With \code{prior_weight} \eqn{= n_0 > 0}, every segment receives \eqn{n_0} pseudo-observations equal to
+\code{prior_mean} \eqn{= \mu_0}, a conjugate prior that shrinks each segment estimate towards \eqn{\mu_0}: the
 estimate of a segment becomes \eqn{(\sum_t w_t y_t + n_0 \mu_0) / (\sum_t w_t + n_0)}. The cost of each
 segment then gains the term
 \deqn{n_0 \{\gamma(\mu_0, \mu_k) - \gamma(\mu_0, \tilde\mu_0)\},}{n0 * (gamma(mu0, mu_k) - gamma(mu0, mu0~)),}
-where \eqn{\tilde\mu_0} is \eqn{\mu_0} brought into the range of `y` (\eqn{\tilde\mu_0 = \mu_0} for the
-Gaussian loss, and for the other losses when \eqn{\mu_0} is in the range of `y`, as the segment parameters
+where \eqn{\tilde\mu_0} is \eqn{\mu_0} brought into the range of \code{y} (\eqn{\tilde\mu_0 = \mu_0} for the
+Gaussian loss, and for the other losses when \eqn{\mu_0} is in the range of \code{y}, as the segment parameters
 are). For the Gaussian loss this term is \eqn{n_0 (\mu_k - \mu_0)^2}. The term is never negative and vanishes
-at \eqn{\mu_k = \tilde\mu_0}, so `penalty` keeps its meaning: a change costs at least `penalty`, as without a
-prior, and the same penalty can be used with or without a prior. The prior is not available with `decay`,
+at \eqn{\mu_k = \tilde\mu_0}, so \code{penalty} keeps its meaning: a change costs at least \code{penalty}, as without a
+prior, and the same penalty can be used with or without a prior. The prior is not available with \code{decay},
 and has no effect on the exactness of the three methods.
 }
 
@@ -148,11 +150,11 @@ papillon(y, 2 * log(length(y)), prior_mean = 0, prior_weight = 20)
 }
 \references{
 Romano, G., Liehrmann, A., Fearnhead, P. and Rigaill, G. (2026). Papillon: pruning dynamic
-  programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
+programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
 
-  Jewell, S. W., Hocking, T. D., Fearnhead, P. and Witten, D. M. (2020). Fast nonconvex deconvolution of
-  calcium imaging data. *Biostatistics*, 21(4), 709--726.
+Jewell, S. W., Hocking, T. D., Fearnhead, P. and Witten, D. M. (2020). Fast nonconvex deconvolution of
+calcium imaging data. \emph{Biostatistics}, 21(4), 709--726.
 }
 \seealso{
-[aglais()] for anomalies.
+\code{\link[=aglais]{aglais()}} for anomalies.
 }

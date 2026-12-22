@@ -1,4 +1,4 @@
-# papillon-cpt (Python) <img src="../papillon_R_package/man/figures/logo.svg" align="right" height="150" alt="papillon logo" />
+# papillon-cpt (Python) <img src="https://raw.githubusercontent.com/guillemr/papillon/main/papillon_R_package/man/figures/logo.svg" align="right" height="150" alt="papillon logo" />
 
 This package implements a changepoint and anomaly detection algorithm for univariate data, for a range of
 losses: Gaussian (change in mean), Poisson, Bernoulli, gamma (change in scale) and negative binomial.

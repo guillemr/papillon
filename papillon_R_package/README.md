@@ -13,8 +13,8 @@ of the GitHub repository), with the same functions and arguments.
 ## Installation
 
 ```r
-# from the source package
-install.packages("papillon_0.1.0.tar.gz", repos = NULL, type = "source")
+# from CRAN
+install.packages("papillon")
 # or from GitHub
 remotes::install_github("guillemr/papillon", subdir = "papillon_R_package")
 ```

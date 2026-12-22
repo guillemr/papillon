@@ -11,11 +11,11 @@ segment length, a mean that decays within segments, weights, and the CAPA model 
 anomalies.
 }
 \details{
-The main functions are [papillon()] and [aglais()].
+The main functions are \code{\link[=papillon]{papillon()}} and \code{\link[=aglais]{aglais()}}.
 }
 \references{
 Romano, G., Liehrmann, A., Fearnhead, P. and Rigaill, G. (2026). Papillon: pruning dynamic
-  programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
+programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
 }
 \seealso{
 Useful links:

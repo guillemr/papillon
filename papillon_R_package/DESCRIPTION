@@ -17,14 +17,16 @@ Description: Exact penalised changepoint detection for univariate data, by
     within segments as in the l0 spike inference of Jewell, Hocking,
     Fearnhead and Witten (2020) <doi:10.1093/biostatistics/kxy083>, and the
     model of collective and point anomalies of Fisch, Eckley and Fearnhead
-    (2022) <doi:10.1002/sam.11586>. Pruning as in PELT and no pruning are
-    also available, for comparison.
+    (2022) <doi:10.1002/sam.11586>. The pruning of the Pruned Exact Linear
+    Time (PELT) algorithm and no pruning are also available, for comparison.
 License: GPL (>= 3)
 Encoding: UTF-8
+Language: en-GB
 Depends: R (>= 3.5.0)
 Imports: utils
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
 URL: https://github.com/guillemr/papillon
 BugReports: https://github.com/guillemr/papillon/issues
+Config/roxygen2/markdown: TRUE
 Config/roxygen2/version: 8.1.2

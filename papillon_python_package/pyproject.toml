@@ -7,15 +7,16 @@ name = "papillon-cpt"
 version = "0.1.0"
 description = "Pruned dynamic programming for changepoint detection by comparing means"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [
-    {name = "Gaetano Romano", email = "g.romano@lancaster.ac.uk"},
+    {name = "Gaetano Romano"},
     {name = "Arnaud Liehrmann"},
-    {name = "Paul Fearnhead", email = "p.fearnhead@lancaster.ac.uk"},
-    {name = "Guillem Rigaill", email = "guillem.rigaill@inrae.fr"},
+    {name = "Paul Fearnhead"},
+    {name = "Guillem Rigaill"},
 ]
+maintainers = [{name = "Gaetano Romano", email = "g.romano@lancaster.ac.uk"}]
 keywords = ["changepoint", "segmentation", "dynamic programming", "anomaly detection", "time series"]
 classifiers = [
     "Development Status :: 4 - Beta",

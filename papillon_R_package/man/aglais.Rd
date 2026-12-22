@@ -22,54 +22,54 @@ aglais(
 
 \item{penalty}{Penalty \eqn{\beta} per collective anomaly, a positive number.}
 
-\item{penalty_point}{Penalty \eqn{\beta'} per point anomaly; `Inf` (the default) allows no point anomaly.}
+\item{penalty_point}{Penalty \eqn{\beta'} per point anomaly; \code{Inf} (the default) allows no point anomaly.}
 
 \item{baseline}{Parameter \eqn{\mu_0} of the baseline distribution (default 0, for the Gaussian loss).}
 
-\item{loss}{Loss function: `"gauss"` (default), `"poisson"`, `"bernoulli"`, `"gamma"` or `"negbin"`
+\item{loss}{Loss function: \code{"gauss"} (default), \code{"poisson"}, \code{"bernoulli"}, \code{"gamma"} or \code{"negbin"}
 (see Losses).}
 
-\item{method}{Pruning: `"papillon"` (default), `"pelt"` or `"op"` (no pruning).}
+\item{method}{Pruning: \code{"papillon"} (default), \code{"pelt"} or \code{"op"} (no pruning).}
 
 \item{min_seg_len}{Minimum number of observations in a collective anomaly (default 1).}
 
 \item{shape}{Shape of the gamma loss (default 1: the exponential distribution).}
 
 \item{dispersion}{Dispersion (size) \eqn{\phi} of the negative binomial loss. By default it is estimated
-as in the packages gfpop and dust: `y` is cut into windows of 100 observations (an incomplete last
+as in the packages gfpop and dust: \code{y} is cut into windows of 100 observations (an incomplete last
 window is dropped), and \eqn{\phi} is the average over the windows of \eqn{m^2 / (v - m)}, with \eqn{m}
 and \eqn{v} the mean and variance of the window. A window that is not over-dispersed (\eqn{v \le m})
 makes a negative or infinite contribution: when the estimate is not a positive number, an error asks
-for `dispersion`. The value used is returned as `dispersion`.}
+for \code{dispersion}. The value used is returned as \code{dispersion}.}
 
 \item{weights}{Optional positive weights, one per observation.}
 }
 \value{
-An object of class `"aglais"`, a list with
+An object of class \code{"aglais"}, a list with
 \describe{
-  \item{`collective`}{a data frame with one row per collective anomaly, `y[start:end]`, and its
-    estimated parameter `mean`.}
-  \item{`point`}{the positions of the point anomalies.}
-  \item{`cost`}{the minimum \eqn{F(n)} of the penalised cost.}
-  \item{`n_candidates`}{the number of candidate starts of a collective anomaly still stored at the end.}
+\item{\code{collective}}{a data frame with one row per collective anomaly, \code{y[start:end]}, and its
+estimated parameter \code{mean}.}
+\item{\code{point}}{the positions of the point anomalies.}
+\item{\code{cost}}{the minimum \eqn{F(n)} of the penalised cost.}
+\item{\code{n_candidates}}{the number of candidate starts of a collective anomaly still stored at the end.}
 }
-and the arguments `n`, `penalty`, `penalty_point`, `baseline`, `loss`, `method`, `min_seg_len` and
-`dispersion` (with the negative binomial loss, the dispersion used, given or estimated; `NULL` with the
+and the arguments \code{n}, \code{penalty}, \code{penalty_point}, \code{baseline}, \code{loss}, \code{method}, \code{min_seg_len} and
+\code{dispersion} (with the negative binomial loss, the dispersion used, given or estimated; \code{NULL} with the
 other losses).
 }
 \description{
 aglais detects anomalies in data that follow a baseline distribution with a known parameter
-\eqn{\mu_0}, except in *collective anomalies*, segments of at least `min_seg_len` observations with their
-own parameter, and *point anomalies*, single observations with their own parameter. This is the CAPA
+\eqn{\mu_0}, except in \emph{collective anomalies}, segments of at least \code{min_seg_len} observations with their
+own parameter, and \emph{point anomalies}, single observations with their own parameter. This is the CAPA
 model of Fisch, Eckley and Fearnhead (2022). With \eqn{F(0) = 0}, the optimal cost satisfies
 \deqn{F(t) = \min\{F(t-1) + \gamma(y_t, \mu_0),\ F(t-1) + C(y_t) + \beta',\ \min_{\tau \le t - \ell} F(\tau) + C(y_{(\tau+1):t}) + \beta\}}{F(t) = min{ F(t-1) + loss at the baseline, F(t-1) + C(y_t) + penalty_point, min over tau <= t - min_seg_len of F(tau) + C(y_(tau+1):t) + penalty }}
-where \eqn{C} is the segment cost of [papillon()], \eqn{\beta} = `penalty` and \eqn{\beta'} =
-`penalty_point`. The minimisation is exact; papillon pruning applies to the collective anomalies.
+where \eqn{C} is the segment cost of \code{\link[=papillon]{papillon()}}, \eqn{\beta} = \code{penalty} and \eqn{\beta'} =
+\code{penalty_point}. The minimisation is exact; papillon pruning applies to the collective anomalies.
 }
 \details{
 With the Gaussian loss on data standardised so that the baseline is \eqn{N(0, 1)}, this is the
-objective of `anomaly::capa(type = "mean")` without a maximum segment length. CAPA's default penalties
-are `penalty = 4 * log(n)` and `penalty_point = 3 * log(n)`, with `min_seg_len = 10`.
+objective of \code{anomaly::capa(type = "mean")} without a maximum segment length. CAPA's default penalties
+are \code{penalty = 4 * log(n)} and \code{penalty_point = 3 * log(n)}, with \code{min_seg_len = 10}.
 }
 \examples{
 set.seed(1)
@@ -81,8 +81,8 @@ aglais(y, penalty = 4 * log(n), penalty_point = 3 * log(n), min_seg_len = 10)
 }
 \references{
 Fisch, A. T. M., Eckley, I. A. and Fearnhead, P. (2022). A linear time method for the
-  detection of collective and point anomalies. *Statistical Analysis and Data Mining*, 15(4), 494--508.
+detection of collective and point anomalies. \emph{Statistical Analysis and Data Mining}, 15(4), 494--508.
 
-  Romano, G., Liehrmann, A., Fearnhead, P. and Rigaill, G. (2026). Papillon: pruning dynamic
-  programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
+Romano, G., Liehrmann, A., Fearnhead, P. and Rigaill, G. (2026). Papillon: pruning dynamic
+programming for univariate changepoint detection by comparing means. \doi{10.48550/arXiv.2612.34762}
 }
